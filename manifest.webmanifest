@@ -1,0 +1,39 @@
+{
+  "id": "./",
+  "name": "Quatre agrès",
+  "short_name": "Quatre agrès",
+  "description": "Jeu de gymnastique en 3D : saltos, barres, poutre et trampoline avec Agathe et ses amis les animaux.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "background_color": "#f2664f",
+  "theme_color": "#f2664f",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icone-pleine-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
