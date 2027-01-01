@@ -82,10 +82,10 @@ button:focus-visible{outline:4px solid #fff;outline-offset:3px}
     <div class="btns"><button class="sec" id="perso">Agathe</button><button class="sec" id="baide">Aide : oui</button><button class="sec" id="son">Son : oui</button><button class="sec" id="installer" hidden>Installer</button></div>
   </div>
 </div>
-<div id="vest" class="ecran" hidden><div class="fixe"><button class="sec" id="vjou"></button><div class="choix"><button class="rond" id="vprec" aria-label="Personnage précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="vnom"></h2><button class="rond" id="vsuiv" aria-label="Personnage suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="vcoul"></div><p id="vtnom"></p><div class="btns"><button class="sec" id="vnoeud"></button><button class="go" id="vok">C’est bon</button></div></div></div>
+<div id="vest" class="ecran" hidden><div class="fixe"><button class="sec" id="vjou"></button><div class="choix"><button class="rond" id="vprec" aria-label="Personnage précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="vnom"></h2><button class="rond" id="vsuiv" aria-label="Personnage suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="vcoul"></div><p id="vtnom"></p><p id="vor" style="font-size:15px"></p><div class="btns"><button class="sec" id="vnoeud"></button><button class="go" id="vok">C’est bon</button></div></div></div>
 <div id="iphone" class="ecran" hidden><div class="fixe"><h2>Installer</h2><p>Dans Safari, touche le bouton Partager, puis « Sur l’écran d’accueil ».</p><button class="go" id="ifin">Compris</button></div></div>
 <div id="fin" class="ecran" hidden><div class="fixe"><h2 id="ftitre"></h2><div id="fnote"></div><div id="fde"><div><b id="fd"></b>Difficulté</div><div><b id="fe"></b>Exécution</div></div><p id="fdet"></p><ul id="frang"></ul>
-  <div class="btns"><button class="go" id="encore">Rejouer</button><button class="sec" id="retour">Menu</button></div></div></div>
+  <div class="btns"><button class="go" id="fsec" hidden>Voir le Dragon</button><button class="go" id="encore">Rejouer</button><button class="sec" id="retour">Menu</button></div></div></div>
 <div id="stop" class="ecran" hidden><div class="fixe"><h2>Pause</h2><div class="btns"><button class="go" id="reprendre">Reprendre</button><button class="sec" id="quitter">Menu</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -173,7 +173,11 @@ const PERSOS=[{nom:'Agathe',noeud:[.27,.52,-.12]},
   queue:[...Array(9)].map((_,i)=>[G.s(.065,8),i>6?'#fff6ea':i%2?'#c9762e':'#f2a65a',[Math.sin(i*.35)*.1,-.2+i*i*.008,.32+Math.min(i,6)*.07]])},
  {nom:'Licorne',noeud:[.29,.45,-.2],poil:'#fffafc',haut:'#ff8fc4',bas:'#b26be0',cein:'#ffe36b',pied:'#ffd644',
   tete:[...yeux(),...deux(k=>[[G.o(.1,.24,8),'#fffafc',[k*.27,.49,.03],[0,0,-k*.25]],[G.s(.055,8),'#ff9fc0',[k*.26,-.03,-.29],[0,0,0],[1,.7,.5]],[G.s(.022,6),'#c98aa5',[k*.06,-.05,-.475]]]),[G.s(.17,12),'#ffdfea',[0,-.07,-.32],[0,0,0],[1.05,.75,.9]],[G.o(.075,.42,10),'#ffd644',[0,.62,-.2],[-.3,0,0]],...sourire(-.11,-.46),...['#ff5fa2','#ffb03b','#ffe36b','#5fd38a','#4aa3df','#a56be8'].map((c,i)=>[G.s(.13,10),c,[Math.sin(i*2)*.05,.5-i*.13,.18+Math.sin(i*.6)*.22]]),...['#ff5fa2','#ffb03b','#5fd38a','#4aa3df','#a56be8'].map((c,i)=>[G.s(.1,10),c,[.12+i*.075+(i>2?-.04*(i-2):0),.46-i*i*.045,-.2+i*.055]])],
-  queue:['#ff5fa2','#ffb03b','#5fd38a','#4aa3df','#a56be8'].map((c,i)=>[G.s(.1,9),c,[Math.sin(i*2)*.05,-.08-i*.07,.38+Math.sin(i*.8)*.1]])}];
+  queue:['#ff5fa2','#ffb03b','#5fd38a','#4aa3df','#a56be8'].map((c,i)=>[G.s(.1,9),c,[Math.sin(i*2)*.05,-.08-i*.07,.38+Math.sin(i*.8)*.1]])},
+ // personnage secret : une médaille d'or au concours général avec chacun des autres
+ {nom:'Dragon',secret:true,noeud:[.33,.42,-.2],poil:'#8a5be0',haut:'#ffc928',bas:'#c98a12',cein:'#fff',pied:'#8a5be0',
+  tete:[...yeux(),[G.s(.2,12),'#b592f5',[0,-.07,-.32],[0,0,0],[1.1,.7,.9]],...deux(k=>[[G.o(.075,.36,8),'#ffd644',[k*.2,.58,.05],[.35,0,-k*.3]],[G.o(.13,.34,4),'#ff8c32',[k*.46,.16,.08],[0,0,-k*1.2],[1,1,.3]],[G.s(.024,6),'#4c2468',[k*.07,-.01,-.485]],[G.s(.055,8),'#ff9fc0',[k*.27,-.03,-.28],[0,0,0],[1,.7,.5]]]),...sourire(-.11,-.495),...[0,1,2].map(i=>[G.o(.08,.2,4),'#ff8c32',[0,.55-i*i*.1,.02+i*.2],[.3+i*.5,0,0],[.6,1,1]])],
+  queue:[...deux(k=>[[G.o(.24,.7,4),'#ffb03b',[k*.52,.34,.3],[0,0,-k*.85],[1,1,.14]],[G.o(.17,.5,4),'#ff8c32',[k*.5,.1,.32],[0,0,-k*1.45],[1,1,.14]]]),...[...Array(7)].map((_,i)=>[G.s(.15-i*.014,9),'#8a5be0',[0,-.2+i*i*.012,.3+i*.09]]),[G.o(.12,.26,4),'#ffd644',[0,.32,.94],[.6,0,0],[1,1,.5]]]}];
 const PALETTES=[['Tenue d’origine'],['Rose','#ff5fa2','#b8326e','#fff'],['Rouge','#e23b3b','#8f1f2a','#ffd644'],['Orange','#ff8c32','#b5531a','#fff'],['Vert','#3fae5a','#1f6b38','#ffd644'],['Bleu','#3b8fe0','#1f4e96','#fff'],['Violet','#8b55d6','#4f2c8a','#ffd644'],['Or','#ffc928','#c98a12','#fff']];
 const noeud=(x,y,z)=>[...deux(k=>[[G.o(.13,.24,10),'#ff5fa2',[x+k*.12,y+k*-.03,z],[0,0,k*(PI/2-.0)-.25],[1,1,.6]],[G.o(.05,.2,6),'#e23d83',[x+k*.06,y-.13,z],[0,0,k*.4],[1,1,.5]]]),[G.s(.062,10),'#ffd644',[x,y,z-.03]]];
 const TENUES={};let actif=0;
@@ -193,9 +197,11 @@ function habille(i){actif=i;const f=formes(i);for(const k of CLES)H[k].geometry=
 // personnage immobile, pour le podium
 function figurine(i){const f=formes(i),g=new T.Group(),m=(k,x,y,z,rz=0)=>{const o=objet(f[k]);o.position.set(x,y,z);o.rotation.z=rz;g.add(o);return o;};
   m('corps',0,.78,0);const t=m('tete',0,1.3,-.03);m('bg',-.35,1,0,-2.5);m('bd',.35,1,0,2.5);m('jg',-.16,.46,0);m('jd',.16,.46,0);if(!i){const q=objet(H.q.geometry);q.position.copy(H.q.position);t.add(q);}g.rotation.y=PI;return g;}
-for(const k of ['tenue','noeud'])if(!sav[k]||typeof sav[k]!=='object')sav[k]={};
-sav.perso2=clamp(sav.perso2===undefined?5:sav.perso2|0,0,PERSOS.length-1);
-sav.perso=clamp(sav.perso|0,0,PERSOS.length-1);habille(sav.perso);
+for(const k of ['tenue','noeud','or'])if(!sav[k]||typeof sav[k]!=='object')sav[k]={};
+// médailles d'or gagnées par personnage ; le secret n'apparaît qu'une fois la collection complète
+const NORMAUX=PERSOS.filter(p=>!p.secret),nbOr=()=>NORMAUX.filter(p=>sav.or[p.nom]).length,nbPersos=()=>nbOr()>=NORMAUX.length?PERSOS.length:NORMAUX.length;
+sav.perso2=clamp(sav.perso2===undefined?5:sav.perso2|0,0,nbPersos()-1);
+sav.perso=clamp(sav.perso|0,0,nbPersos()-1);habille(sav.perso);
 
 // ---------- Particules ----------
 const NQ=140,iQ=new T.InstancedMesh(forme([[G.b(.17,.03,.12),'#fff']]),new T.MeshLambertMaterial({vertexColors:true}),NQ);iQ.frustumCulled=false;scene.add(iQ);
@@ -260,7 +266,8 @@ const DECORS={
  Pingouin:F=>rang(15,4.4,(x,z,i)=>{const h=[1.7,1.2,2.1][i%3];F.push([G.o(.9,h,5),'#dff3ff',[x,h/2,z],[0,i,0]],[G.o(.65,h*.65,5),'#a9dcf5',[x+.75,h*.32,z+.1],[0,i*2,0]],[G.s(1.1,9),'#fff',[x+.2,0,z+.1],[0,0,0],[1.4,.2,.6]]);if(i%2)F.push([G.s(.36,11),'#fff',[x+2.2,.33,z]],[G.s(.26,11),'#fff',[x+2.2,.83,z]],[G.o(.05,.2,6),'#ff8c32',[x+2.2,.84,z+.32],[PI/2,0,0]],...deux(k=>[[G.s(.035,6),'#26222e',[x+2.2+k*.09,.92,z+.23]]]));}),
  Koala:F=>rang(13,5.1,(x,z,i)=>{const h=2.7+i%3*.35;F.push([G.c(.12,.18,h,8),'#d9d2c3',[x,h/2,z],[0,0,.05]],[G.c(.05,.08,1.1,6),'#c9c0ae',[x+.4,h*.65,z],[0,0,-.9]]);for(let k=0;k<9;k++)F.push([G.s(.3,7),k%2?'#6fa58c':'#8fbfa6',[x+Math.sin(k*2.3)*.75,h+Math.cos(k*1.7)*.35,z+Math.sin(k)*.2],[0,0,k],[1.35,.55,.6]]);F.push([G.s(.5,8),'#6fa58c',[x+2.4,.1,z],[0,0,0],[1.3,.7,.7]]);}),
  Chat:F=>rang(20,3.3,(x,z,i)=>{const c=['#ff5fa2','#4aa3df','#ffd644','#5fd38a','#a56be8'][i%5],q=[.62,.45,.8][i%3];if(i%4===3)F.push([G.c(.2,.2,1.7,10),'#d8b98a',[x,.85,z]],[G.c(.5,.5,.12,12),'#8b55d6',[x,1.75,z]],[G.c(.55,.55,.12,12),'#8b55d6',[x,.06,z]]);else{F.push([G.s(q,14),c,[x,q,z]]);for(let k=0;k<3;k++)F.push([G.t(q*.99,.03,22),'#fff',[x,q,z],[k*.6+.3,k*1.1,0]]);}}),
- Licorne:F=>rang(8,8.2,(x,z,i)=>{['#ff5f5f','#ffb03b','#ffe36b','#5fd38a','#4aa3df','#a56be8'].forEach((c,k)=>F.push([new T.TorusGeometry(2.3-k*.17,.09,6,24,PI),c,[x,.2,z]]));for(const k of [-1.9,1.9])F.push([G.s(.5,10),'#fff',[x+k,.35,z+.15]],[G.s(.38,10),'#fff',[x+k-.5,.25,z+.15]],[G.s(.38,10),'#fff',[x+k+.5,.25,z+.15]]);F.push([G.o(.22,.5,5),'#ff8fc4',[x+4.1,.6,z]],[G.o(.22,.5,5),'#ff8fc4',[x+4.1,.4,z],[PI,0,0]]);})
+ Licorne:F=>rang(8,8.2,(x,z,i)=>{['#ff5f5f','#ffb03b','#ffe36b','#5fd38a','#4aa3df','#a56be8'].forEach((c,k)=>F.push([new T.TorusGeometry(2.3-k*.17,.09,6,24,PI),c,[x,.2,z]]));for(const k of [-1.9,1.9])F.push([G.s(.5,10),'#fff',[x+k,.35,z+.15]],[G.s(.38,10),'#fff',[x+k-.5,.25,z+.15]],[G.s(.38,10),'#fff',[x+k+.5,.25,z+.15]]);F.push([G.o(.22,.5,5),'#ff8fc4',[x+4.1,.6,z]],[G.o(.22,.5,5),'#ff8fc4',[x+4.1,.4,z],[PI,0,0]]);}),
+ Dragon:F=>rang(10,6.4,(x,z,i)=>{const h=[2.9,2.3,3.3][i%3];F.push([G.b(4.6,1.3,.5),'#a9a3bd',[x+3.2,.65,z-.1]]);for(let k=0;k<5;k++)F.push([G.b(.45,.3,.5),'#a9a3bd',[x+1.5+k*.85,1.45,z-.1]]);F.push([G.c(.62,.7,h,12),'#c3bdd4',[x,h/2,z]],[G.o(.85,1.1,12),i%2?'#8a5be0':'#e23b3b',[x,h+.55,z]],[G.b(.24,.5,.06),'#4c2468',[x,h*.68,z+.64]],[G.c(.02,.02,.6,5),'#fff',[x,h+1.3,z]],[G.b(.4,.24,.03),'#ffd644',[x+.2,h+1.45,z]],[G.s(.6,10),'#ffc928',[x+3.2,0,z+.45],[0,0,0],[1.3,.6,.6]]);for(let k=0;k<5;k++)F.push([G.c(.13,.13,.04,10),'#ffe36b',[x+2.6+k*.3,.3+(k%2)*.12,z+.8],[1.1,0,k]]);})
 };
 function batir(a){
   if(DECORS[PERSOS[actif].nom]===undefined)DECORS[PERSOS[actif].nom]=()=>{};
@@ -391,7 +398,7 @@ function resultat(){
   etat='fin';const s=D+E;$('hud').hidden=true;$('msg').classList.remove('on');const rec=s>(sav.rec[ag]||0);if(rec)sav.rec[ag]=s;
   $('ftitre').textContent=REG[ag].nom;$('fnote').textContent=N2(s);$('fd').textContent=N2(D);$('fe').textContent=N2(E);
   const c={};fautes.forEach(([v,t])=>{c[t]=(c[t]||0)+v;});const l=Object.entries(c).map(([t,v])=>`${t} −${N2(v)}`);$('fdet').textContent=(l.length?l.join(', ')+'.':'Aucune faute !')+(rec?' Nouveau record.':'');
-  $('frang').hidden=!concours;$('encore').textContent='Rejouer';
+  $('frang').hidden=!concours;$('encore').textContent='Rejouer';$('fsec').hidden=true;
   if(concours&&concours.duo){const k=concours;k.tot[k.j]+=s;const O=[0,1].sort((a,b)=>k.tot[b]-k.tot[a]);
     $('ftitre').textContent=nomJ(k.j)+' : '+court(ag).toLowerCase();$('frang').innerHTML=O.map((j,q)=>`<li class="${j===k.j?'moi':''}"><span>${nomJ(j)}</span><span>${N2(k.tot[j])}</span></li>`).join('');
     if(k.j){k.j=0;k.i++;}else k.j=1;
@@ -401,7 +408,9 @@ function resultat(){
   else if(concours){concours.moi.push(s);concours.riv.forEach(r=>r.t+=r.s[concours.i]);const tot=concours.moi.reduce((a,b)=>a+b,0),L=[...concours.riv.map(r=>({nom:r.nom,t:r.t})),{nom:PERSOS[sav.perso].nom,t:tot,moi:1}].sort((a,b)=>b.t-a.t),p=L.findIndex(o=>o.moi)+1;
     $('frang').innerHTML=L.map((o,i)=>`<li class="${o.moi?'moi':''}"><span>${i+1}. ${o.nom}</span><span>${N2(o.t)}</span></li>`).join('');concours.i++;
     if(concours.i<concours.ordre.length)$('encore').textContent='Suivant : '+court(concours.ordre[concours.i]).toLowerCase();
-    else{$('ftitre').textContent=p===1?'Médaille d’or !':p===2?'Médaille d’argent !':p===3?'Médaille de bronze !':`${p}e du concours`;$('fnote').textContent=N2(tot);$('fdet').textContent=concours.moi.map((v,i)=>`${court(concours.ordre[i])} ${N2(v)}`).join(', ')+'.';const g=tot>(sav.rec[concours.cle]||0);if(g){sav.rec[concours.cle]=tot;$('fdet').textContent+=' Nouveau record.';}$('encore').textContent='Refaire le concours';fini=p<=3?1:0;if(p<=3){fete();joie=1e6;montePodium(L.slice(0,3).map(o=>PERSOS.findIndex(q=>q.nom===o.nom)));}}
+    else{$('ftitre').textContent=p===1?'Médaille d’or !':p===2?'Médaille d’argent !':p===3?'Médaille de bronze !':`${p}e du concours`;$('fnote').textContent=N2(tot);$('fdet').textContent=concours.moi.map((v,i)=>`${court(concours.ordre[i])} ${N2(v)}`).join(', ')+'.';const g=tot>(sav.rec[concours.cle]||0);if(g){sav.rec[concours.cle]=tot;$('fdet').textContent+=' Nouveau record.';}$('encore').textContent='Refaire le concours';
+      if(p===1&&!PERSOS[sav.perso].secret&&nbPersos()===NORMAUX.length){sav.or[PERSOS[sav.perso].nom]=1;if(nbPersos()>NORMAUX.length){$('ftitre').textContent='Dragon débloqué !';$('fdet').textContent='Une médaille d’or avec chaque personnage : le Dragon rejoint l’équipe !';$('fsec').hidden=false;}else $('fdet').textContent+=` Personnage secret : ${nbOr()} médaille${nbOr()>1?'s':''} d’or sur ${NORMAUX.length}.`;}
+      fini=p<=3?1:0;if(p<=3){fete();joie=1e6;montePodium(L.slice(0,3).map(o=>PERSOS.findIndex(q=>q.nom===o.nom)));}}
     $('fde').hidden=concours.i>=concours.ordre.length;}
   else $('fde').hidden=false;
   garde();$('fin').hidden=false;[12,16,19,24].forEach((k,i)=>note(ton(k),.5,'triangle',.16,ton(k),ac?ac.currentTime+i*.1:0));
@@ -508,9 +517,9 @@ function batirNeuf(a,F,tapis){
 // ---------- Vestiaire ----------
 let vj=0; // joueur qu'on habille : 0 ou 1
 const vp=()=>vj?sav.perso2:sav.perso;
-function majVest(){const i=vp(),t=sav.tenue[i]|0;habille(i);batir('menu');$('vnom').textContent=PERSOS[i].nom;$('vjou').hidden=quoi()!=='duo';$('vjou').textContent=vj?'Joueur 2 (changer)':'Joueur 1 (changer)';$('vnoeud').textContent='Nœud : '+(aNoeud(i)?'oui':'non');$('vtnom').textContent=PALETTES[t][0];
+function majVest(){const i=vp(),t=sav.tenue[i]|0;habille(i);batir('menu');$('vnom').textContent=PERSOS[i].nom;$('vjou').hidden=quoi()!=='duo';$('vjou').textContent=vj?'Joueur 2 (changer)':'Joueur 1 (changer)';$('vnoeud').textContent='Nœud : '+(aNoeud(i)?'oui':'non');$('vtnom').textContent=PALETTES[t][0];$('vor').textContent=PERSOS[i].secret?'Personnage secret : bravo, championne !':(sav.or[PERSOS[i].nom]?'Médaille d’or gagnée !':'Pas encore de médaille d’or.')+(nbPersos()>NORMAUX.length?'':` Personnage secret : ${nbOr()} sur ${NORMAUX.length}`);
   [...$('vcoul').children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===t);if(!k)b.style.background=i?PERSOS[i].haut:'#e8437c';});garde();}
-function changePerso(d){const n=PERSOS.length,v=(vp()+d+n)%n;if(vj)sav.perso2=v;else sav.perso=v;majVest();sonPret();note(ton(12+v*2),.15,'triangle',.16);eclat(0,1.6,0,14,'#ffd644',2.5);}
+function changePerso(d){const n=nbPersos(),v=(vp()+d+n)%n;if(vj)sav.perso2=v;else sav.perso=v;majVest();sonPret();note(ton(12+v*2),.15,'triangle',.16);eclat(0,1.6,0,14,'#ffd644',2.5);}
 function ouvreVest(){vj=0;$('menu').hidden=true;$('vest').hidden=false;majVest();}
 function fermeVest(){$('vest').hidden=true;$('menu').hidden=false;vj=0;habille(sav.perso);batir('menu');majMenu();}
 $('vcoul').innerHTML=PALETTES.map((p,k)=>`<button aria-label="${p[0]}" style="background:${p[1]||'#fff'}">${k?'':'★'}</button>`).join('');
@@ -533,7 +542,7 @@ addEventListener('keyup',e=>{if(['Space','ArrowDown','ArrowUp'].includes(e.code)
 const change=d=>{sav.page=(sav.page+d+CHOIX.length)%CHOIX.length;garde();majMenu();};
 const suite=()=>{if(concours&&concours.i<concours.ordre.length)debute(concours.ordre[concours.i]);else commence();};
 $('prec').onclick=()=>change(-1);$('suiv').onclick=()=>change(1);$('jouer').onclick=commence;$('encore').onclick=suite;$('retour').onclick=menu;$('quitter').onclick=menu;$('pause').onclick=()=>pause(true);$('reprendre').onclick=()=>pause(false);
-$('perso').onclick=ouvreVest;
+$('perso').onclick=ouvreVest;$('fsec').onclick=()=>{sav.perso=PERSOS.length-1;menu();ouvreVest();};
 $('son').onclick=()=>{sav.son=!sav.son;garde();majMenu();sonPret();};$('baide').onclick=()=>{sav.aide=!sav.aide;garde();majMenu();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true);});
 
@@ -569,13 +578,15 @@ const vise=new T.Vector3(0,1.4,0),mt=new T.Matrix4(),qt=new T.Quaternion(),et=ne
 function cadre(){rend.setSize(innerWidth||1,innerHeight||1,false);cam.aspect=(innerWidth||1)/(innerHeight||1);cam.updateProjectionMatrix();}
 function dessine(dt){
   horl+=dt;const por=cam.aspect<.8,bas=innerHeight<=560,c=H.c;if(tMsg>0&&(tMsg-=dt)<=0)$('msg').classList.remove('on');
-  const P=(bg,bd,jg,jd)=>{H.bg.rotation.set(0,0,bg);H.bd.rotation.set(0,0,bd);H.jg.rotation.set(jg,0,0);H.jd.rotation.set(jd,0,0);};
+  const P=(bg,bd,jg,jd)=>{H.bg.rotation.set(0,0,bg);H.bd.rotation.set(0,0,bd);H.jg.rotation.set(jg,0,0);H.jd.rotation.set(jd,0,0);H.bg.scale.y=H.bd.scale.y=1;H.bg.position.set(-.35,1,0);H.bd.position.set(.35,1,0);};
+  // suspension : les bras s'allongent jusqu'à la barre, la tête se penche devant elle
+  const pend=()=>{P(-2.75,2.75,0,0);c.position.y=-.08;H.tete.rotation.x=-.6;H.bg.position.set(-.38,1.12,0);H.bd.position.set(.38,1.12,0);H.bg.scale.y=H.bd.scale.y=(rb-.24)/(.42*Math.cos(PI-2.75));};
   c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);H.tete.rotation.set(0,0,0);let face=-PI/2;
   if(arriere&&ag!=='trampoline'&&(ph==='pre'||ph==='air'||ph==='chute'||(ph==='marche'&&tenu)||(ph==='recep'&&tph<.12)))face=PI/2;
   grp=mix(grp,ph==='air'&&groupe?1:0,1-Math.exp(-22*dt));
   if(etat==='menu'){face=PI+Math.sin(horl*.7)*.25;P(-.3,2.5+Math.sin(horl*5)*.25,0,0);c.position.y=Math.abs(Math.sin(horl*2.5))*.05;}
   else if(ph==='salut'||etat==='fin'){face=PI*.86;P(-2.5,2.5,0,0);H.g.position.y=-.8;c.position.y=fini?Math.abs(Math.sin(horl*5))*.14:0;}
-  else if(ph==='attente'){if(aBarre())P(-2.95,2.95,0,0);else{P(-.15,.15,0,0);c.position.y=Math.abs(Math.sin(horl*3))*.03;}}
+  else if(ph==='attente'){if(aBarre())pend();else{P(-.15,.15,0,0);c.position.y=Math.abs(Math.sin(horl*3))*.03;}}
   else if(ph==='course'||ph==='marche'||ph==='recep'){const v=ph==='course'?1:ag==='sol'?.7:.45,f=Math.sin(horl*(ph==='course'?17:ag==='sol'?11:6))*v;
     if(ph==='marche'&&tenu){const k=clamp(charge/.4,0,1);c.scale.y=1-.24*k;c.rotation.x=-.25*k;P(-.3,.3,.5*k,.5*k);H.bg.rotation.x=H.bd.rotation.x=-1*k;}
     else if(ph==='recep'){c.scale.y=1-.2*Math.max(0,1-tph*5);P(-1.5,1.5,0,0);if(ralenti)c.rotation.z=Math.sin(tph*16)*.22*ralenti*Math.exp(-tph*3);}
@@ -583,7 +594,7 @@ function dessine(dt){
   else if(ph==='pre')P(-2.9,2.9,0,0);
   else if(neuf()&&['force','arcon','balance','equi','elan'].includes(ph))face=poseNeuf(P,c);
   else if(ph==='toile'){const k=Math.sin(PI*Math.min(1,tph/.24));c.scale.y=1-.16*k;P(-1.2-k,1.2+k,.2*k,.2*k);}
-  else if(ph==='barre'){P(-2.95,2.95,0,0);const b=clamp(om*.06,-.4,.4);H.jg.rotation.x=H.jd.rotation.x=-b;}
+  else if(ph==='barre'){pend();const b=clamp(om*.06,-.4,.4);H.jg.rotation.x=H.jd.rotation.x=-b;}
   else if(ph==='air'){P(-2.8,2.8,0,0);H.jg.rotation.x=H.jd.rotation.x=2.05*grp;H.bg.rotation.set(1.1*grp,0,mix(-2.8,-.35,grp));H.bd.rotation.set(1.1*grp,0,mix(2.8,.35,grp));H.tete.rotation.x=-.45*grp;c.scale.y=1-.12*grp;c.position.y=.1*grp;}
   else if(ph==='tour'){P(fig===2?-2.35:-2.9,fig===2?2.35:2.9,0,0);if(fig===2){face=PI;H.jg.rotation.z=-.6;H.jd.rotation.z=.6;}else{face=PI/2;const k=Math.sin(Math.abs(A)/2);H.jg.rotation.x=H.jd.rotation.x=-.45*k;c.rotation.x=.12*k;}}
   else if(ph==='chute')P(-1.6,1.6,.4,-.3);
